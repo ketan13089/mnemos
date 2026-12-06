@@ -133,6 +133,7 @@ class YouTubeSource(VideoSource):
             "--merge-output-format", "mp4",
             "-o", output_template,
             "--no-playlist",
+            "--js-runtimes", "node",  # YouTube needs a JS runtime; yt-dlp only enables deno by default
             "--quiet",
             self._url,
         ]
