@@ -4,7 +4,7 @@
    hard offset shadows, sharp corners, raw grid
    =================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ---------------------------------------------------------------
    CSS Custom Properties (Design Tokens)
@@ -869,4 +869,116 @@ tr:hover td {
     width: 100%;
     justify-content: center;
   }
+}
+
+/* ===================================================================
+   Refinements (neo-brutalism, sharpened)
+   Same yellow / cream / black system, with more hierarchy: a heavy
+   display face, a graph-paper ground, tactile buttons and a timecode
+   ruler as the signature element.
+   =================================================================== */
+:root {
+  --font-display: 'Archivo Black', 'Space Mono', sans-serif;
+  --muted: #555;
+}
+
+body {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+
+:focus-visible { outline: 3px solid var(--color-black); outline-offset: 3px; }
+
+.btn-primary { box-shadow: var(--shadow); }
+.btn-primary:hover { box-shadow: var(--shadow-lg); }
+.btn-primary:active { box-shadow: none; }
+
+.sidebar-logo { font-family: var(--font-display); font-weight: 400; }
+.sidebar-link.active { box-shadow: inset -4px 0 0 var(--color-black); }
+
+.topbar { background: var(--color-yellow); }
+.topbar .mono { letter-spacing: 0.12em; }
+
+.input:focus { box-shadow: var(--shadow); transform: translate(-1px, -1px); }
+
+.table-wrap { box-shadow: var(--shadow); background: var(--color-white); }
+tr:hover td { background: var(--color-yellow); }
+
+.chunk-card { box-shadow: var(--shadow-sm); }
+.answer-text { max-width: 70ch; }
+
+/* ---- Landing hero ---- */
+.hero { padding: var(--space-4) 0 var(--space-8); }
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  line-height: 0.95;
+  max-width: 12ch;
+  text-transform: uppercase;
+}
+.hero-lede {
+  max-width: 54ch;
+  margin-top: var(--space-5);
+  font-size: 1.05rem;
+  color: var(--color-black);
+}
+
+.ask-form { display: flex; gap: var(--space-3); margin-top: var(--space-6); max-width: 720px; }
+.ask-form .input {
+  flex: 1;
+  font-size: 1.05rem;
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow);
+}
+.ask-form .btn { box-shadow: var(--shadow); }
+
+/* Timecode ruler: thick black ticks, a yellow playhead block that sweeps once */
+.ruler {
+  position: relative;
+  height: 40px;
+  margin-top: var(--space-8);
+  border: var(--border);
+  background:
+    repeating-linear-gradient(90deg, var(--color-black) 0 2px, transparent 2px 40px) bottom / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-black) 0 1px, transparent 1px 8px) bottom / 100% 9px no-repeat,
+    var(--color-white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.ruler-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: var(--color-yellow);
+  border: 3px solid var(--color-black);
+  border-top: none;
+  border-bottom: none;
+  animation: sweep 2.2s steps(22, end) 0.2s forwards;
+}
+@keyframes sweep { to { left: 38%; } }
+
+/* ---- Stat blocks ---- */
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-10); }
+.stat-strip > div { border: var(--border); box-shadow: var(--shadow); padding: var(--space-5); }
+.stat-strip > div:nth-child(1) { background: var(--color-yellow); }
+.stat-strip > div:nth-child(2) { background: var(--color-green); }
+.stat-strip > div:nth-child(3) { background: var(--color-blue); }
+.stat-strip > div:nth-child(4) { background: var(--color-orange); }
+.stat-strip .stat-value { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+.stat-strip .stat-label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; opacity: 1; }
+
+.empty-state { border: 3px dashed var(--color-black); background: var(--color-white); color: var(--color-black); }
+
+@media (max-width: 768px) {
+  .ask-form { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .ruler-head { left: 38%; }
 }

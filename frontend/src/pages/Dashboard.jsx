@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../config/apiClient';
 import { ENDPOINTS } from '../config/endpoints';
-import { Upload, MessageSquare, Film, Database, Cpu, HardDrive, ArrowRight } from 'lucide-react';
+import { Upload, MessageSquare, ArrowRight } from 'lucide-react';
 
 function formatDuration(seconds) {
   if (!seconds) return '—';
@@ -22,6 +22,7 @@ export default function Dashboard() {
   const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const [question, setQuestion] = useState('');
 
   useEffect(() => {
     async function fetchData() {
@@ -47,73 +48,71 @@ export default function Dashboard() {
   return (
     <div>
       {/* Hero */}
-      <div className="mb-8">
-        <h1 style={{ fontSize: '3rem', lineHeight: 1 }}>MNEMOS</h1>
-        <p className="mono text-sm mt-2" style={{ color: '#666', maxWidth: 500 }}>
-          Live Multimodal RAG for Video & Audio Streams.
-          Upload videos, extract knowledge, ask questions.
+      <section className="hero">
+        <h1>Ask your footage.</h1>
+        <p className="hero-lede">
+          Mnemos listens to your videos, reads the text on screen and recognizes what appears in them.
+          Ask a question and get the answer with the exact moment it happened.
         </p>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="flex gap-4 mb-8" style={{ flexWrap: 'wrap' }}>
-        <button className="btn btn-primary btn-lg" onClick={() => navigate('/ingest')}>
-          <Upload size={18} /> Upload Video
-        </button>
-        <button className="btn btn-blue btn-lg" onClick={() => navigate('/query')}>
-          <MessageSquare size={18} /> Ask a Question
-        </button>
-      </div>
+        <form
+          className="ask-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = question.trim();
+            navigate(q ? `/query?q=${encodeURIComponent(q)}` : '/query');
+          }}
+        >
+          <input
+            className="input"
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            placeholder="When did someone mention Docker?"
+            aria-label="Question about your videos"
+          />
+          <button className="btn btn-primary" type="submit">
+            <MessageSquare size={18} /> Ask
+          </button>
+        </form>
+        <div className="ruler" aria-hidden="true"><div className="ruler-head" /></div>
+      </section>
 
       {/* Stats */}
-      <div className="stats-grid mb-8">
-        <div className="stat-card card-yellow">
+      <div className="stat-strip">
+        <div>
           <div className="stat-value">{videos.length}</div>
-          <div className="stat-label">
-            <Film size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
-            Videos
-          </div>
+          <div className="stat-label">Videos</div>
         </div>
-        <div className="stat-card card-green">
+        <div>
           <div className="stat-value">{totalChunks}</div>
-          <div className="stat-label">
-            <Database size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
-            Chunks
-          </div>
+          <div className="stat-label">Indexed moments</div>
         </div>
-        <div className="stat-card card-blue">
+        <div>
           <div className="stat-value">{totalSummaries}</div>
-          <div className="stat-label">
-            <HardDrive size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
-            Summaries
-          </div>
+          <div className="stat-label">Summaries</div>
         </div>
-        <div className="stat-card card-orange">
-          <div className="stat-value mono" style={{ fontSize: '1rem' }}>{deviceInfo}</div>
-          <div className="stat-label">
-            <Cpu size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
-            Device
-          </div>
+        <div>
+          <div className="stat-value" style={{ fontSize: '1.1rem', paddingTop: 8 }}>{deviceInfo}</div>
+          <div className="stat-label">Processing on</div>
         </div>
       </div>
 
       {/* Recent Videos */}
       <div className="flex items-center justify-between mb-4">
-        <h2>Recent Videos</h2>
+        <h2>Your videos</h2>
+        <button className="btn btn-sm" onClick={() => navigate('/ingest')}><Upload size={14} /> Upload video</button>
       </div>
 
       {loading ? (
         <div className="card flex items-center gap-3">
           <div className="loading-spinner" />
-          <span className="mono text-sm">Loading...</span>
+          <span className="mono text-sm">Loading videos</span>
         </div>
       ) : videos.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-state-icon">📹</div>
           <p className="mono">No videos yet</p>
-          <p className="text-sm mt-2" style={{ color: '#888' }}>Upload a video to get started</p>
+          <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>Upload a video to get started</p>
           <button className="btn btn-primary mt-6" onClick={() => navigate('/ingest')}>
-            <Upload size={16} /> Upload First Video
+            <Upload size={16} /> Upload your first video
           </button>
         </div>
       ) : (

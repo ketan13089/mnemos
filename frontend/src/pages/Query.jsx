@@ -5,7 +5,7 @@ import SourceCard from '../components/SourceCard';
 import { Search, Send, Loader, Film, Filter } from 'lucide-react';
 
 export default function Query() {
-  const [question, setQuestion] = useState('');
+  const [question, setQuestion] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const [answer, setAnswer] = useState(null);
   const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -192,7 +192,7 @@ export default function Query() {
         <div>
           <div className="flex items-center justify-between mb-4">
             <h2>Sources</h2>
-            <span className="mono text-xs" style={{ color: '#888' }}>{sources.length} retrieved</span>
+            <span className="mono text-xs" style={{ color: 'var(--muted)' }}>{sources.length} retrieved</span>
           </div>
           <div className="flex flex-col gap-3">
             {sources.map((source, i) => (
@@ -209,7 +209,7 @@ export default function Query() {
             <Search size={48} strokeWidth={1.5} />
           </div>
           <p className="mono">Ask anything about your videos</p>
-          <p className="text-sm mt-2" style={{ color: '#888', maxWidth: 400, margin: '8px auto 0' }}>
+          <p className="text-sm mt-2" style={{ color: 'var(--muted)', maxWidth: 400, margin: '8px auto 0' }}>
             Questions like "What was discussed?", "What objects appear?",
             "Who is the speaker?" work best
           </p>

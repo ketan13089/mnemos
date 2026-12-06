@@ -63,7 +63,7 @@ export default function SettingsModal({ onClose }) {
               }}
               placeholder="https://your-tunnel.trycloudflare.com"
             />
-            <p className="text-xs mt-2" style={{ color: '#888' }}>
+            <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>
               Paste your cloudflared tunnel URL here. Changes take effect immediately.
             </p>
           </div>

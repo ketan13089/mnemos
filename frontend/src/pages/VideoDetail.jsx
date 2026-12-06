@@ -80,7 +80,7 @@ export default function VideoDetail() {
   return (
     <div>
       {/* Back link */}
-      <Link to="/" className="flex items-center gap-2 mono text-sm mb-6" style={{ color: '#666' }}>
+      <Link to="/" className="flex items-center gap-2 mono text-sm mb-6" style={{ color: 'var(--muted)' }}>
         <ArrowLeft size={16} /> Back to dashboard
       </Link>
 
@@ -149,14 +149,13 @@ export default function VideoDetail() {
       <div>
         <div className="flex items-center justify-between mb-4">
           <h2>Chunks</h2>
-          <span className="mono text-xs" style={{ color: '#888' }}>{chunks.length} total</span>
+          <span className="mono text-xs" style={{ color: 'var(--muted)' }}>{chunks.length} total</span>
         </div>
 
         {chunks.length === 0 ? (
           <div className="empty-state">
-            <div className="empty-state-icon">📦</div>
             <p className="mono">No chunks available</p>
-            <p className="text-sm mt-2" style={{ color: '#888' }}>Video may still be processing</p>
+            <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>Video may still be processing</p>
           </div>
         ) : (
           chunks.map((chunk, i) => (

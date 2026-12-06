@@ -28,7 +28,7 @@ export default function SourceCard({ source, index }) {
       </div>
 
       {source.text_preview && (
-        <p className="text-sm" style={{ lineHeight: 1.6, color: '#444' }}>
+        <p className="text-sm" style={{ lineHeight: 1.6, color: 'var(--muted)' }}>
           {source.text_preview}
         </p>
       )}
