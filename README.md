@@ -2,6 +2,8 @@
 
 Ask questions about video and audio. Mnemos transcribes speech, detects objects, reads on-screen text and captions scenes, then indexes everything so you can search and query it in plain language. It runs locally.
 
+![Mnemos landing page](docs/landing.png)
+
 ## Features
 
 - Speech transcription with word-level timestamps (faster-whisper)
