@@ -64,7 +64,7 @@ def create_dashboard() -> gr.Blocks:
         # Header
         gr.HTML("""
         <div class="header">
-            <h1>🎬 MNEMOS — Live Multimodal RAG</h1>
+            <h1>MNEMOS — Live Multimodal RAG</h1>
             <p>Upload a video, watch AI understand it, then ask questions about what happened</p>
         </div>
         """)
@@ -73,7 +73,7 @@ def create_dashboard() -> gr.Blocks:
             # ===================================================================
             # TAB 1: UPLOAD & PROCESS
             # ===================================================================
-            with gr.Tab("📤 Upload & Process", id="upload"):
+            with gr.Tab("Upload & Process", id="upload"):
                 with gr.Row():
                     with gr.Column(scale=2):
                         gr.Markdown("### Upload Video File")
@@ -94,7 +94,7 @@ def create_dashboard() -> gr.Blocks:
                                 label="Chunking Strategy",
                             )
                             process_btn = gr.Button(
-                                "🚀 Start Processing",
+                                "Start Processing",
                                 variant="primary",
                                 size="lg",
                             )
@@ -102,7 +102,7 @@ def create_dashboard() -> gr.Blocks:
                     with gr.Column(scale=1):
                         gr.Markdown("### Processing Status")
                         status_display = gr.JSON(label="Status", value={})
-                        refresh_btn = gr.Button("🔄 Refresh Status")
+                        refresh_btn = gr.Button("Refresh Status")
 
                 process_output = gr.Textbox(
                     label="Processing Log",
@@ -113,7 +113,7 @@ def create_dashboard() -> gr.Blocks:
             # ===================================================================
             # TAB 2: EXPLORE
             # ===================================================================
-            with gr.Tab("🔍 Explore", id="explore"):
+            with gr.Tab("Explore", id="explore"):
                 with gr.Row():
                     video_selector = gr.Dropdown(
                         label="Select Video",
@@ -124,14 +124,14 @@ def create_dashboard() -> gr.Blocks:
 
                 with gr.Row():
                     with gr.Column(scale=1):
-                        gr.Markdown("### 📊 Timeline")
+                        gr.Markdown("### Timeline")
                         timeline_display = gr.JSON(
                             label="Chunk Timeline",
                             value=[],
                         )
 
                     with gr.Column(scale=2):
-                        gr.Markdown("### 📝 Chunk Details")
+                        gr.Markdown("### Chunk Details")
                         chunk_details = gr.Dataframe(
                             headers=[
                                 "Index", "Time Range", "Summary",
@@ -144,7 +144,7 @@ def create_dashboard() -> gr.Blocks:
             # ===================================================================
             # TAB 3: ASK QUESTIONS (RAG)
             # ===================================================================
-            with gr.Tab("💬 Ask Questions", id="chat"):
+            with gr.Tab("Ask Questions", id="chat"):
                 gr.Markdown("### Ask anything about the video content")
 
                 with gr.Row():
@@ -162,7 +162,7 @@ def create_dashboard() -> gr.Blocks:
                             ask_btn = gr.Button("Ask", variant="primary", scale=1)
 
                     with gr.Column(scale=1):
-                        gr.Markdown("### 🔧 Filters")
+                        gr.Markdown("### Filters")
                         filter_video = gr.Dropdown(
                             label="Video",
                             choices=[],
@@ -183,13 +183,13 @@ def create_dashboard() -> gr.Blocks:
                             label="Search Type",
                         )
 
-                gr.Markdown("### 📋 Retrieved Sources")
+                gr.Markdown("### Retrieved Sources")
                 sources_display = gr.JSON(label="Retrieved Chunks", value=[])
 
             # ===================================================================
             # TAB 4: SEARCH
             # ===================================================================
-            with gr.Tab("🔎 Search", id="search"):
+            with gr.Tab("Search", id="search"):
                 with gr.Row():
                     search_query = gr.Textbox(
                         label="Search Query",
@@ -207,7 +207,7 @@ def create_dashboard() -> gr.Blocks:
             # ===================================================================
             # TAB 5: SYSTEM STATUS
             # ===================================================================
-            with gr.Tab("⚙️ System", id="system"):
+            with gr.Tab("System", id="system"):
                 system_status = gr.JSON(label="System Health", value={})
                 check_health_btn = gr.Button("Check System Health")
 
@@ -252,13 +252,13 @@ def create_dashboard() -> gr.Blocks:
                     if response.status_code == 200:
                         data = response.json()
                         return (
-                            f"✅ Processing started! Video ID: {data.get('video_id', 'unknown')}",
+                            f"Processing started! Video ID: {data.get('video_id', 'unknown')}",
                             data,
                         )
                     else:
-                        return f"❌ Error: {response.text}", {}
+                        return f"Error: {response.text}", {}
             except Exception as e:
-                return f"❌ Connection error: {e}. Is the server running?", {}
+                return f"Connection error: {e}. Is the server running?", {}
 
         def check_status(status_data, current_log=""):
             """Check processing status."""

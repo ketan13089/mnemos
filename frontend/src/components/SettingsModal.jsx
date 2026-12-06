@@ -37,7 +37,7 @@ export default function SettingsModal({ onClose }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <span>⚙ API Settings</span>
+          <span>API Settings</span>
           <button
             onClick={onClose}
             style={{ background: 'none', border: 'none', cursor: 'pointer' }}
