@@ -1,0 +1,63 @@
+# MNEMOS - Live Multimodal RAG
+# Docker Compose for local development
+
+version: "3.9"
+
+services:
+  # ---- MNEMOS Application ----
+  mnemos:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: mnemos-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - mnemos-data:/app/data
+      - ../config:/app/config:ro
+    environment:
+      - MNEMOS_OLLAMA_BASE_URL=http://ollama:11434
+      - MNEMOS_DEVICE=cpu
+      - MNEMOS_HOST=0.0.0.0
+      - MNEMOS_PORT=8000
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - mnemos-network
+
+  # ---- Ollama LLM Server ----
+  ollama:
+    image: ollama/ollama:latest
+    container_name: mnemos-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - mnemos-network
+    # Uncomment below for GPU support:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  mnemos-data:
+    driver: local
+  ollama-data:
+    driver: local
+
+networks:
+  mnemos-network:
+    driver: bridge

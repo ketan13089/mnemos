@@ -1,0 +1,162 @@
+# Application settings
+app:
+  name: "MNEMOS - Live Multimodal RAG"
+  version: "0.1.0"
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  workers: 1
+
+# Device configuration
+# RTX 3050 4GB VRAM: sequential GPU model loading
+device:
+  type: "auto"  # auto, cuda, cpu
+  gpu_memory_limit_mb: 3500  # Reserve 500MB for OS/display
+  model_loading_strategy: "sequential"  # sequential (4GB) or parallel (12GB+)
+  cpu_threads: 4
+
+# Video ingestion
+video:
+  fps_sample_rate: 1.0  # Frames per second to extract
+  max_resolution: [1280, 720]  # Downscale if larger
+  supported_formats:
+    - ".mp4"
+    - ".avi"
+    - ".mkv"
+    - ".mov"
+    - ".webm"
+    - ".flv"
+    - ".wmv"
+  youtube_format: "bestvideo[height<=720]+bestaudio/best[height<=720]"
+
+# Audio pipeline
+audio:
+  sample_rate: 16000
+  channels: 1
+  format: "wav"
+  chunk_duration_seconds: 30  # Audio chunks for streaming transcription
+
+# Whisper (Speech-to-Text)
+whisper:
+  model_size: "base.en"
+  device: "auto"  # Will use GPU if available, fallback CPU
+  compute_type: "float16"  # float16 for GPU, int8 for CPU
+  beam_size: 5
+  vad_filter: true
+  vad_parameters:
+    min_silence_duration_ms: 500
+    speech_pad_ms: 200
+
+# YOLO (Object Detection)
+yolo:
+  model: "yolo11n.pt"
+  confidence_threshold: 0.4
+  iou_threshold: 0.5
+  device: "auto"
+  max_detections: 50
+  classes: null  # null = all classes, or list of class indices
+
+# OCR
+ocr:
+  engine: "paddleocr"  # easyocr or paddleocr
+  languages: ["en"]
+  confidence_threshold: 0.3
+  gpu: false  # PaddleOCR 3.7 manages device automatically
+  easyocr:
+    detail: 1
+    paragraph: true
+  paddleocr:
+    use_angle_cls: true
+    lang: "en"
+
+# Scene Captioning (Florence-2)
+captioning:
+  model: "microsoft/Florence-2-base"
+  device: "auto"
+  torch_dtype: "float16"
+  max_new_tokens: 256
+  task_prompt: "<MORE_DETAILED_CAPTION>"
+  num_beams: 1  # Reduced from 3 to save VRAM on 4GB card
+
+# CLIP (Image Embeddings)
+clip:
+  model: "ViT-B-32"
+  pretrained: "openai"
+  device: "cpu"  # CPU is faster for CLIP with small batches & saves VRAM
+  batch_size: 16
+
+# Text Embeddings (BGE)
+embeddings:
+  model: "BAAI/bge-small-en-v1.5"
+  device: "cpu"  # CPU is faster for small text embeddings & saves VRAM
+  batch_size: 32
+  normalize: true
+
+# Frame processing
+frame:
+  dedup_enabled: true
+  similarity_threshold: 0.95  # SSIM threshold (skip if > this)
+  scene_change_threshold: 0.4  # Histogram diff (trigger new scene if > this)
+  keyframe_interval: 5  # Force keyframe every N seconds regardless
+
+# Chunk building
+chunking:
+  strategy: "time"  # time, scene, event, hybrid
+  time_duration_seconds: 30  # For time-based chunking
+  min_chunk_duration: 5  # Minimum chunk size
+  max_chunk_duration: 120  # Maximum chunk size
+  overlap_seconds: 2  # Overlap between chunks for context
+
+# RAG / Retrieval
+rag:
+  top_k: 5  # Number of chunks to retrieve
+  similarity_threshold: 0.3  # Minimum similarity score
+  use_reranking: false  # Re-rank results with cross-encoder
+  hybrid_alpha: 0.7  # Weight for semantic vs keyword (0=keyword, 1=semantic)
+
+# Memory (Hierarchical summaries)
+memory:
+  summary_intervals:
+    - duration_minutes: 5
+      label: "5min"
+    - duration_minutes: 15
+      label: "15min"
+    - duration_minutes: 60
+      label: "60min"
+  enabled: true
+
+# LLM (Ollama)
+llm:
+  base_url: "http://localhost:11434"
+  model: "llama3.2:3b"
+  temperature: 0.1
+  max_tokens: 1024
+  timeout_seconds: 120
+  fallback_models:
+    - "qwen2.5:3b"
+    - "gemma3:4b"
+
+# ChromaDB
+chroma:
+  persist_directory: "./data/chroma"
+  collection_prefix: "mnemos"
+  distance_function: "cosine"
+
+# SQLite
+sqlite:
+  database_path: "./data/sqlite/mnemos.db"
+  echo: false  # SQL logging
+
+# Storage
+storage:
+  upload_dir: "./data/uploads"
+  models_dir: "./data/models"
+  max_upload_size_mb: 5000  # 5GB max upload
+
+# Logging
+logging:
+  level: "INFO"
+  format: "json"  # json or console
+  file: "./data/logs/mnemos.log"
+  rotation: "10 MB"
+  retention: 7  # days
